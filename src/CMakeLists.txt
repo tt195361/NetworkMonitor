@@ -1,0 +1,18 @@
+add_executable(
+        NetworkMonitor
+        gui/MainWindow.cpp
+        main.cpp
+)
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
+target_link_libraries(
+        NetworkMonitor PRIVATE Qt6::Widgets)
+
+get_target_property(QMAKE_EXE Qt6::qmake IMPORTED_LOCATION)
+get_filename_component(QT_BIN_DIR "${QMAKE_EXE}" DIRECTORY)
+message(STATUS "QT_BIN_DIR: ${QT_BIN_DIR}")
+
+add_custom_command(
+        TARGET NetworkMonitor POST_BUILD COMMAND
+        ${QT_BIN_DIR}/windeployqt.exe
+        $<TARGET_FILE:NetworkMonitor>
+)
