@@ -1,6 +1,9 @@
 #include "MainWindow.h"
 #include <QMenuBar>
 
+namespace tt195361::NetworkMonitor::gui
+{
+
 MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent)
 {
@@ -13,3 +16,5 @@ void MainWindow::onExit()
 {
     close();
 }
+
+} // namespace tt195361::NetworkMonitor::gui

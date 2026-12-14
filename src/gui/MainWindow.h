@@ -2,6 +2,9 @@
 
 #include <QMainWindow>
 
+namespace tt195361::NetworkMonitor::gui
+{
+
 class MainWindow : public QMainWindow
 {
 public:
@@ -10,3 +13,5 @@ public:
 private slots:
     void onExit();
 };
+
+} // namespace tt195361::NetworkMonitor::gui
