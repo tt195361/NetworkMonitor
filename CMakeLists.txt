@@ -14,7 +14,9 @@ set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 set(SRC_DIR ${PROJECT_SOURCE_DIR}/src)
+file(GLOB GUI_HEADERS ${SRC_DIR}/gui/*.h)
 file(GLOB GUI_SOURCES ${SRC_DIR}/gui/*.cpp)
+file(GLOB MODEL_HEADERS ${SRC_DIR}/model/*.h)
 file(GLOB MODEL_SOURCES ${SRC_DIR}/model/*.cpp)
 
 add_subdirectory(src)

@@ -1,5 +1,5 @@
 #include "ExtendedTcpTable.h"
-#include "ModelError.h"
+#include "util/NetworkMonitorError.h"
 
 #include <windows.h>
 #include <iphlpapi.h>
@@ -19,7 +19,7 @@ std::vector<ExtendedTcpTableRow> ExtendedTcpTable::get()
             GetExtendedTcpTable(nullptr, &size, bOrder, addressFamily, tableClass, reserved);
     if (result1 != ERROR_INSUFFICIENT_BUFFER)
     {
-        throw ModelError("GetExtendedTcpTable failed to get buffer size.");
+        throw util::NetworkMonitorError("GetExtendedTcpTable failed to get buffer size.");
     }
 
     auto buffer = std::vector<BYTE>(size);
@@ -27,7 +27,7 @@ std::vector<ExtendedTcpTableRow> ExtendedTcpTable::get()
             GetExtendedTcpTable(buffer.data(), &size, bOrder, addressFamily, tableClass, reserved);
     if (result2 != NO_ERROR)
     {
-        throw ModelError("GetExtendedTcpTable failed to get TCP table.");
+        throw util::NetworkMonitorError("GetExtendedTcpTable failed to get TCP table.");
     }
 
     const auto* table = reinterpret_cast<MIB_TCPTABLE_OWNER_PID*>(buffer.data());

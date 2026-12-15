@@ -1,10 +1,19 @@
-add_executable(
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTORCC ON)
+
+find_package(
+        Qt6 REQUIRED COMPONENTS Widgets)
+qt_add_executable(
         NetworkMonitor
         main.cpp
+        ${GUI_HEADERS}
         ${GUI_SOURCES}
+        ${MODEL_HEADERS}
         ${MODEL_SOURCES}
 )
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+target_include_directories(
+        NetworkMonitor PRIVATE ${SRC_DIR})
 target_link_libraries(
         NetworkMonitor PRIVATE Iphlpapi Qt6::Widgets)
 
