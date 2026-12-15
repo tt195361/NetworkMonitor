@@ -1,10 +1,10 @@
 #include "model/ExtendedTcpTable.h"
 #include <gtest/gtest.h>
 
-using namespace tt195361::NetworkMonitor;
+using namespace tt195361::NetworkMonitor::model;
 
 TEST(ExtendedTcpTableTest, GetExtendedTcpTable)
 {
-    const auto rows = model::ExtendedTcpTable::get();
+    const auto rows = ExtendedTcpTable::get();
     EXPECT_FALSE(rows.empty()) << "ExtendedTcpTable::get() should return some rows.";
 }

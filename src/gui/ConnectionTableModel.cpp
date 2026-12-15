@@ -59,7 +59,7 @@ QVariant ConnectionTableModel::data(const QModelIndex& index, const int role) co
     switch (index.column())
     {
     case 0:
-        return static_cast<int>(row.state());
+        return QString::fromStdString(row.state());
     case 1:
         return static_cast<uint>(row.localAddress());
     case 2:
