@@ -61,11 +61,11 @@ QVariant ConnectionTableModel::data(const QModelIndex& index, const int role) co
     case 0:
         return QString::fromStdString(row.state());
     case 1:
-        return static_cast<uint>(row.localAddress());
+        return QString::fromStdString(row.localAddress());
     case 2:
         return static_cast<int>(row.localPort());
     case 3:
-        return static_cast<uint>(row.remoteAddress());
+        return QString::fromStdString(row.remoteAddress());
     case 4:
         return static_cast<int>(row.remotePort());
     case 5:

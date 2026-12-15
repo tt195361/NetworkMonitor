@@ -15,7 +15,7 @@ qt_add_executable(
 target_include_directories(
         NetworkMonitor PRIVATE ${SRC_DIR})
 target_link_libraries(
-        NetworkMonitor PRIVATE Iphlpapi Qt6::Widgets)
+        NetworkMonitor PRIVATE Ws2_32 Iphlpapi Qt6::Widgets)
 
 get_target_property(QMAKE_EXE Qt6::qmake IMPORTED_LOCATION)
 get_filename_component(QT_BIN_DIR "${QMAKE_EXE}" DIRECTORY)
