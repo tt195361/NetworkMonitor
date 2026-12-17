@@ -13,4 +13,4 @@ target_include_directories(
 )
 
 target_link_libraries(
-        NetworkMonitorTest PRIVATE gtest gtest_main Iphlpapi)
+        NetworkMonitorTest PRIVATE gtest gtest_main Ws2_32 Iphlpapi)
