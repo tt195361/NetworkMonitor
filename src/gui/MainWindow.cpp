@@ -1,5 +1,5 @@
 #include "MainWindow.h"
-#include "model/ExtendedTcpTable.h"
+#include "model/ConnectionTableManager.h"
 #include "util/NetworkMonitorError.h"
 #include <QMenuBar>
 
@@ -27,7 +27,7 @@ void MainWindow::updateTableRows() const
 {
     try
     {
-        auto rows = model::ExtendedTcpTable::get();
+        auto rows = model::ConnectionTableManager::getRows();
         m_tableModel->setTableRows(rows);
     }
     catch (const util::NetworkMonitorError& e)

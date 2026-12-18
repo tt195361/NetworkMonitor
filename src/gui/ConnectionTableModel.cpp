@@ -5,12 +5,13 @@
 namespace
 {
 constexpr std::array columnHeaders = {
+    "Process",
+    "PID",
     "State",
     "Local Address",
     "Local Port",
     "Remote Address",
     "Remote Port",
-    "PID"
 };
 
 constexpr auto columnHeaderCount = static_cast<int>(columnHeaders.size());
@@ -25,7 +26,7 @@ ConnectionTableModel::ConnectionTableModel(QObject* parent)
     // Do nothing here.
 }
 
-void ConnectionTableModel::setTableRows(std::vector<model::ExtendedTcpTableRow>& rows)
+void ConnectionTableModel::setTableRows(std::vector<model::ConnectionTableRow>& rows)
 {
     // TODO: https://github.com/tt195361/NetworkMonitor/issues/1
     beginResetModel();
@@ -59,17 +60,19 @@ QVariant ConnectionTableModel::data(const QModelIndex& index, const int role) co
     switch (index.column())
     {
     case 0:
-        return QString::fromStdString(row.state());
+        return QString::fromStdWString(row.exeName());
     case 1:
-        return QString::fromStdString(row.localAddress());
-    case 2:
-        return static_cast<int>(row.localPort());
-    case 3:
-        return QString::fromStdString(row.remoteAddress());
-    case 4:
-        return static_cast<int>(row.remotePort());
-    case 5:
         return static_cast<int>(row.owningPid());
+    case 2:
+        return QString::fromStdString(row.state());
+    case 3:
+        return QString::fromStdString(row.localAddress());
+    case 4:
+        return static_cast<int>(row.localPort());
+    case 5:
+        return QString::fromStdString(row.remoteAddress());
+    case 6:
+        return static_cast<int>(row.remotePort());
     default:
         throw util::NetworkMonitorError("ConnectionTableModel::data: Invalid column.");
     }

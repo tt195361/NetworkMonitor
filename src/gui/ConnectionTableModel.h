@@ -1,6 +1,6 @@
 #pragma once
 
-#include "model/ExtendedTcpTableRow.h"
+#include "model/ConnectionTableManager.h"
 #include <QAbstractTableModel>
 #include <vector>
 
@@ -14,7 +14,7 @@ class ConnectionTableModel : public QAbstractTableModel
 public:
     explicit ConnectionTableModel(QObject* parent = nullptr);
 
-    void setTableRows(std::vector<model::ExtendedTcpTableRow>& rows);
+    void setTableRows(std::vector<model::ConnectionTableRow>& rows);
 
     [[nodiscard]] int rowCount(const QModelIndex& parent) const override;
     [[nodiscard]] int columnCount(const QModelIndex& parent) const override;
@@ -26,7 +26,7 @@ public:
     [[nodiscard]] int rowCount() const { return static_cast<int>(m_rows.size()); }
 
 private:
-    std::vector<model::ExtendedTcpTableRow> m_rows = {};
+    std::vector<model::ConnectionTableRow> m_rows = {};
 };
 
 } // namespace tt195361::NetworkMonitor::gui
