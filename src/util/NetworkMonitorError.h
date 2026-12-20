@@ -1,5 +1,6 @@
 #pragma once
 
+#include <format>
 #include <stdexcept>
 
 namespace tt195361::NetworkMonitor::util
@@ -8,8 +9,9 @@ namespace tt195361::NetworkMonitor::util
 class NetworkMonitorError : public std::runtime_error
 {
 public:
-    explicit NetworkMonitorError(const std::string& message)
-        : std::runtime_error(message)
+    template<typename... Args>
+    explicit NetworkMonitorError(const std::format_string<Args...> fmt, Args&&... args)
+        : std::runtime_error(std::format(fmt, std::forward<Args>(args)...))
     {
         // Do nothing here.
     }
